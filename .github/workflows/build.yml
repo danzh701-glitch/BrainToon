@@ -21,7 +21,7 @@ jobs:
           fi
       - run: gradle assembleDebug
       - if: env.SIGN == '1'
-        run: gradle assembleRelease
+        run: gradle assembleRelease bundleRelease
       - name: Pastikan App ID asli ada di APK release
         if: env.SIGN == '1'
         run: |
@@ -30,5 +30,8 @@ jobs:
       - if: env.SIGN == '1'
         uses: actions/upload-artifact@v4
         with: { name: BrainToon-release, path: app/build/outputs/apk/release/app-release.apk }
+      - if: env.SIGN == '1'
+        uses: actions/upload-artifact@v4
+        with: { name: BrainToon-playstore, path: app/build/outputs/bundle/release/app-release.aab }
       - uses: actions/upload-artifact@v4
         with: { name: BrainToon-debug, path: app/build/outputs/apk/debug/*.apk }
